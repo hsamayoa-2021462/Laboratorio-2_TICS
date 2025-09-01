@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/estilo.css"/>
+        <title>Rompecabezas Spider-Man 4x4</title>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Rompecabezas Spider-Man</h2>
+            <div class="stats">
+                <div class="stat-box" id="timer">Tiempo restante: 5 segundos</div>
+                <div class="stat-box" id="moves">Movimientos: 0</div>
+            </div>
+            <p>Haz click en la pieza adyacente al espacio vacio para operar el movimiento</p>
+            <div class="game-area">
+                <div id="preview" class="preview">
+                    <img src="image/imagen4x4.jpg" alt="Imagen completa">
+                </div>
+                <div id="puzzle" class="puzzle"></div>
+            </div>
+            <p id="mensaje"></p>
+            <button onclick="reiniciar()" class="btn">Reiniciar</button>
+        </div>
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <p id="modal-message"></p>
+            </div>
+        </div>
+        <script src="script/script.js"></script>
+    </body>
+</html>

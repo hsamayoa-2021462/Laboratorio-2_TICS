@@ -1,0 +1,194 @@
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #e63946;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+ 
+.container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 650px;
+    border: 2px solid #457b9d;
+}
+ 
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+ 
+.stat-box {
+    background: linear-gradient(135deg, #e63946, #457b9d);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    font-weight: bold;
+    font-size: 18px;
+}
+ 
+.game-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+ 
+.puzzle {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    grid-template-rows: repeat(4, 100px);
+    gap: 8px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #1d3557, #e63946);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow:
+        0 0 15px rgba(230, 57, 70, 0.7),
+        0 0 20px rgba(69, 123, 157, 0.5);
+    border: 3px solid #f1faee;
+    position: relative;
+    overflow: hidden;
+}
+ 
+.puzzle::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent);
+    transform: rotate(45deg);
+    z-index: -1;
+    animation: shimmer 3s infinite;
+}
+ 
+@keyframes shimmer {
+    0% { transform: translateX(-50%) rotate(45deg); }
+    100% { transform: translateX(50%) rotate(45deg); }
+}
+ 
+.preview {
+    width: 220px;
+    height: 220px;
+    border: 3px solid #1d3557;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+ 
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+ 
+.celda {
+    background-size: 400px 400px;
+    border: 3px solid #1d3557;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+ 
+.celda:hover {
+    transform: scale(1.08);
+    border-color: #e63946;
+    box-shadow: 0 0 10px rgba(230, 57, 70, 0.8);
+}
+ 
+.vacio {
+    background: linear-gradient(135deg, #a8dadc, #457b9d);
+    border: 3px solid #1d3557;
+    cursor: default;
+}
+ 
+#mensaje {
+    font-size: 18px;
+    color: #e63946;
+    margin: 15px 0;
+    font-weight: 500;
+}
+ 
+.btn {
+    background: linear-gradient(135deg, #e63946, #457b9d);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+ 
+.btn:hover {
+    background: linear-gradient(135deg, #457b9d, #e63946);
+    transform: translateY(-2px);
+}
+ 
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding-top: 80px;
+}
+ 
+.modal-content {
+    background: linear-gradient(135deg, #457b9d, #e63946);
+    margin: 5% auto;
+    padding: 25px;
+    border: 2px solid #1d3557;
+    width: 80%;
+    max-width: 450px;
+    text-align: center;
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+ 
+.close {
+    color: #f1faee;
+    float: right;
+    font-size: 32px;
+    font-weight: bold;
+}
+ 
+.close:hover,
+.close:focus {
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+}
+ 
+.modal-btn {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #e63946, #457b9d);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+ 
+.modal-btn:hover {
+    background: linear-gradient(135deg, #457b9d, #e63946);
+    transform: translateY(-2px);
+}
